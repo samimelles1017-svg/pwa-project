@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A ten-question, ten-minute quiz to check your understanding of Progressive Web Apps.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>Self-Assessment Quiz — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="quiz.html" class="active" aria-current="page">Quiz</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Quiz page: 10 questions, 10-minute limit (logic in js/script.js) ===== -->
+  <main id="main" class="page">
+    <div class="content">
+      <h1>Self-Assessment Quiz</h1>
+
+      <section class="card quiz-intro" aria-labelledby="rules">
+        <h2 id="rules">How it works</h2>
+        <ul>
+          <li>10 questions, 10 points each. You need <strong>70 / 100</strong> to pass.</li>
+          <li>You have <strong>10 minutes</strong>. The quiz submits itself when time runs out.</li>
+          <li>Question types: fill in the blank, multiple choice (one answer), and
+            multi-select (choose <em>all</em> correct answers).</li>
+          <li>Fill-in answers are not case-sensitive.</li>
+        </ul>
+        <button id="start-btn" class="btn" type="button">Start quiz</button>
+      </section>
+
+      <!-- Results are written here by JavaScript after submission -->
+      <section id="results" class="results" tabindex="-1" aria-live="polite" hidden></section>
+
+      <!-- Countdown: sticks below the header while scrolling -->
+      <div id="timer-bar" class="timer-bar" role="timer" aria-live="off" hidden>
+        <span>Time remaining</span>
+        <span id="time-left" class="time-left">10:00</span>
+      </div>
+
+      <form id="quiz-form" novalidate hidden>
+
+        <!-- Q1: fill in the blank -->
+        <fieldset id="q1-box" class="question">
+          <legend>Question 1 <span class="q-type">Fill in the blank</span></legend>
+          <label class="field-label" for="q1-input">A ________ is a script that runs in the
+            background, separate from the page, and can intercept network requests.</label>
+          <input id="q1-input" name="q1" class="quiz-input" type="text"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Type your answer">
+        </fieldset>
+
+        <!-- Q2: multiple choice, one answer -->
+        <fieldset id="q2-box" class="question">
+          <legend>Question 2 <span class="q-type">Multiple choice</span></legend>
+          <p>What is a web app manifest?</p>
+          <label class="choice"><input type="radio" name="q2" value="a"> A list of every page on the site, used by search engines</label>
+          <label class="choice"><input type="radio" name="q2" value="b"> A JSON file that tells the browser the app's name, icons, colors and display mode</label>
+          <label class="choice"><input type="radio" name="q2" value="c"> A JavaScript file that caches resources for offline use</label>
+          <label class="choice"><input type="radio" name="q2" value="d"> A security certificate required for HTTPS</label>
+        </fieldset>
+
+        <!-- Q3: multiple choice, one answer -->
+        <fieldset id="q3-box" class="question">
+          <legend>Question 3 <span class="q-type">Multiple choice</span></legend>
+          <p>Outside of <code>localhost</code>, what must a site use before a browser will register its service worker?</p>
+          <label class="choice"><input type="radio" name="q3" value="a"> An app store listing</label>
+          <label class="choice"><input type="radio" name="q3" value="b"> A JavaScript framework such as React</label>
+          <label class="choice"><input type="radio" name="q3" value="c"> HTTPS (a secure context)</label>
+          <label class="choice"><input type="radio" name="q3" value="d"> A database server</label>
+        </fieldset>
+
+        <!-- Q4: multi-select (more than one correct) -->
+        <fieldset id="q4-box" class="question">
+          <legend>Question 4 <span class="q-type">Select all that apply</span></legend>
+          <p>Which of these are core building blocks of a PWA?</p>
+          <label class="choice"><input type="checkbox" name="q4" value="a"> Web app manifest</label>
+          <label class="choice"><input type="checkbox" name="q4" value="b"> A native SDK for each platform</label>
+          <label class="choice"><input type="checkbox" name="q4" value="c"> Service worker</label>
+          <label class="choice"><input type="checkbox" name="q4" value="d"> Served over HTTPS</label>
+          <label class="choice"><input type="checkbox" name="q4" value="e"> An app store developer account</label>
+        </fieldset>
+
+        <!-- Q5: fill in the blank -->
+        <fieldset id="q5-box" class="question">
+          <legend>Question 5 <span class="q-type">Fill in the blank</span></legend>
+          <label class="field-label" for="q5-input">In the ________ model, the header, menu and
+            layout are cached so they load instantly, and content is loaded into them.</label>
+          <input id="q5-input" name="q5" class="quiz-input" type="text"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Type your answer (two words)">
+        </fieldset>
+
+        <!-- Q6: multiple choice using a drop-down list -->
+        <fieldset id="q6-box" class="question">
+          <legend>Question 6 <span class="q-type">Multiple choice (drop-down)</span></legend>
+          <label class="field-label" for="q6-select">Which strategy answers from the cache
+            immediately while also fetching an updated copy for next time?</label>
+          <select id="q6-select" name="q6" class="quiz-select">
+            <option value="">-- Choose a strategy --</option>
+            <option value="cachefirst">Cache first</option>
+            <option value="networkfirst">Network first</option>
+            <option value="stale">Stale-while-revalidate</option>
+            <option value="networkonly">Network only</option>
+          </select>
+        </fieldset>
+
+        <!-- Q7: multiple choice, one answer -->
+        <fieldset id="q7-box" class="question">
+          <legend>Question 7 <span class="q-type">Multiple choice</span></legend>
+          <p>In what order does a new service worker receive these events?</p>
+          <label class="choice"><input type="radio" name="q7" value="a"> install &rarr; activate &rarr; fetch</label>
+          <label class="choice"><input type="radio" name="q7" value="b"> fetch &rarr; install &rarr; activate</label>
+          <label class="choice"><input type="radio" name="q7" value="c"> activate &rarr; install &rarr; fetch</label>
+          <label class="choice"><input type="radio" name="q7" value="d"> install &rarr; fetch &rarr; activate</label>
+        </fieldset>
+
+        <!-- Q8: multi-select (more than one correct) -->
+        <fieldset id="q8-box" class="question">
+          <legend>Question 8 <span class="q-type">Select all that apply</span></legend>
+          <p>Which are advantages of PWAs over native apps?</p>
+          <label class="choice"><input type="checkbox" name="q8" value="a"> Can work offline or on poor networks</label>
+          <label class="choice"><input type="checkbox" name="q8" value="b"> Can be installed to the home screen without an app store</label>
+          <label class="choice"><input type="checkbox" name="q8" value="c"> Full access to every hardware feature on every phone</label>
+          <label class="choice"><input type="checkbox" name="q8" value="d"> One codebase serves many platforms</label>
+        </fieldset>
+
+        <!-- Q9: fill in the blank -->
+        <fieldset id="q9-box" class="question">
+          <legend>Question 9 <span class="q-type">Fill in the blank</span></legend>
+          <label class="field-label" for="q9-input">Setting the manifest's <code>display</code>
+            member to "________" opens the installed app in its own window without the
+            browser's address bar.</label>
+          <input id="q9-input" name="q9" class="quiz-input" type="text"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Type your answer">
+        </fieldset>
+
+        <!-- Q10: true/false as a one-answer multiple choice -->
+        <fieldset id="q10-box" class="question">
+          <legend>Question 10 <span class="q-type">True or false</span></legend>
+          <p>On an iPhone, a visitor browsing a PWA in a normal Safari tab can subscribe to its
+            push notifications.</p>
+          <label class="choice"><input type="radio" name="q10" value="true"> True</label>
+          <label class="choice"><input type="radio" name="q10" value="false"> False</label>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button id="submit-btn" class="btn" type="submit">Submit answers</button>
+          <button id="reset-btn" class="btn btn-outline" type="button">Reset / retake quiz</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>
