@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sources used for this site and recommended resources for learning to build PWAs.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>References and Resources — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="references.html" class="active" aria-current="page">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== References and resources ===== -->
+  <main id="main" class="page with-toc">
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#references">References</a></li>
+        <li><a href="#learn">Learning resources</a></li>
+        <li><a href="#tools">Tools</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+      <h1>References and Resources</h1>
+
+      <section id="references">
+        <h2>References</h2>
+        <p>Sources used for the content of this site, in alphabetical order.</p>
+        <ol class="ref-list">
+          <li><a href="https://business.adobe.com/blog/basics/progressive-web-app-examples">Adobe. "Progressive web apps — 12 examples of PWAs done right."</a>
+            <span class="ref-note">Starbucks, Twitter Lite and Pinterest examples.</span></li>
+          <li><a href="https://firt.dev/notes/pwa-ios/">Firtman, Maximiliano. "iOS PWA Compatibility." firt.dev.</a>
+            <span class="ref-note">Feature-by-feature table of what iOS supports (background sync, push, etc.).</span></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps">MDN Web Docs. "Progressive web apps."</a>
+            <span class="ref-note">Definition of a PWA, installability, offline and background operation.</span></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching">MDN Web Docs. "Caching."</a>
+            <span class="ref-note">Fetch, Service Worker and Cache APIs; when to cache; strategies.</span></li>
+          <li><a href="https://www.mobiloud.com/blog/progressive-web-apps-ios">MobiLoud. "Progressive Web Apps on iOS."</a>
+            <span class="ref-note">Timeline of Apple's support from 2008 to iOS 18.4.</span></li>
+          <li><a href="https://www.monterail.com/blog/pwa-for-apple-ios">Monterail. "PWA for Apple iOS."</a>
+            <span class="ref-note">What PWAs can and cannot do on iOS in 2026, including iOS 26 changes.</span></li>
+          <li><a href="https://www.perfecto.io/blog/7-best-pwa-examples">Perfecto. "7 best PWA examples."</a>
+            <span class="ref-note">Starbucks PWA size compared with its iOS app.</span></li>
+          <li><a href="https://web.dev/learn/pwa/caching">web.dev. "Learn PWA: Caching."</a>
+            <span class="ref-note">Cache Storage API, offline-ready pages, not every PWA needs full offline.</span></li>
+          <li><a href="https://web.dev/learn/pwa/serving">web.dev. "Learn PWA: Serving."</a>
+            <span class="ref-note">The fetch event and common caching strategies.</span></li>
+          <li><a href="https://web.dev/case-studies/twitter">web.dev. "Twitter Lite PWA Significantly Increases Engagement and Reduces Data Usage."</a>
+            <span class="ref-note">Twitter Lite engagement and data-usage figures.</span></li>
+          <li><a href="https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/">WebKit. "Web Push for Web Apps on iOS and iPadOS."</a>
+            <span class="ref-note">Apple's 2023 announcement of push and badging for Home Screen web apps.</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/Progressive_web_app">Wikipedia. "Progressive web app."</a>
+            <span class="ref-note">History of the term (Berriman and Russell, 2015) and the app shell model.</span></li>
+        </ol>
+      </section>
+
+      <section id="learn">
+        <h2>Learning resources</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3><a href="https://web.dev/learn/pwa/">Learn PWA (web.dev)</a></h3>
+            <p>A free, module-by-module course from Google covering everything from the manifest to updates.</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Tutorials">MDN PWA tutorials</a></h3>
+            <p>Step-by-step tutorials that build a working PWA, including notifications and push.</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://web.dev/articles/pwa-checklist">PWA checklist (web.dev)</a></h3>
+            <p>The core and optimal checklists for an installable, fast, reliable app.</p>
+          </div>
+          <div class="card">
+            <h3><a href="https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps-chromium/">Microsoft Edge PWA docs</a></h3>
+            <p>How PWAs integrate with Windows, including window controls and protocol handling.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="https://developer.chrome.com/docs/workbox">Workbox</a>: libraries for service worker caching strategies.</li>
+          <li><a href="https://developer.chrome.com/docs/devtools/progressive-web-apps">Chrome DevTools Application panel</a>: inspect the manifest, service worker and caches.</li>
+          <li><a href="https://www.pwabuilder.com/">PWABuilder</a>: checks a site's PWA readiness and packages it for app stores.</li>
+          <li><a href="https://caniuse.com/serviceworkers">Can I use</a>: up-to-date browser support tables.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>

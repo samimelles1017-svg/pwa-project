@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" role="img" aria-label="A laptop and a phone running the same web app">
+  <rect x="40" y="40" width="300" height="190" rx="12" fill="#ffffff"/>
+  <rect x="40" y="40" width="300" height="28" rx="12" fill="#e6e4f5"/>
+  <circle cx="60" cy="54" r="5" fill="#f26b5b"/><circle cx="76" cy="54" r="5" fill="#f5c044"/><circle cx="92" cy="54" r="5" fill="#59c27a"/>
+  <rect x="110" y="47" width="200" height="14" rx="7" fill="#fff"/>
+  <text x="120" y="58" font-family="Arial" font-size="10" fill="#5b6178">https://my-app.example</text>
+  <rect x="58" y="82" width="120" height="70" rx="6" fill="#3b2f8f"/>
+  <rect x="190" y="82" width="132" height="14" rx="4" fill="#dde0ea"/>
+  <rect x="190" y="104" width="110" height="10" rx="4" fill="#dde0ea"/>
+  <rect x="190" y="120" width="120" height="10" rx="4" fill="#dde0ea"/>
+  <rect x="58" y="164" width="264" height="10" rx="4" fill="#dde0ea"/>
+  <rect x="58" y="182" width="230" height="10" rx="4" fill="#dde0ea"/>
+  <rect x="58" y="200" width="90" height="18" rx="9" fill="#0f8b8d"/>
+  <rect x="10" y="230" width="360" height="16" rx="6" fill="#d0cdea"/>
+  <rect x="300" y="110" width="130" height="220" rx="20" fill="#1f2333"/>
+  <rect x="310" y="128" width="110" height="180" rx="6" fill="#ffffff"/>
+  <rect x="310" y="128" width="110" height="26" fill="#3b2f8f"/>
+  <text x="320" y="146" font-family="Arial" font-size="12" font-weight="bold" fill="#fff">My App</text>
+  <rect x="320" y="164" width="90" height="50" rx="5" fill="#9be3e4"/>
+  <rect x="320" y="222" width="90" height="8" rx="4" fill="#dde0ea"/>
+  <rect x="320" y="236" width="70" height="8" rx="4" fill="#dde0ea"/>
+  <rect x="320" y="256" width="90" height="22" rx="11" fill="#0f8b8d"/>
+  <text x="336" y="271" font-family="Arial" font-size="10" fill="#fff">Install app</text>
+  <circle cx="365" cy="318" r="5" fill="#5b6178"/>
+  <g transform="translate(400 70)">
+    <circle r="34" fill="#f5c044"/>
+    <path d="M-18 4 a20 20 0 0 1 36 0" stroke="#1f2333" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M-10 12 a11 11 0 0 1 20 0" stroke="#1f2333" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cy="20" r="3.5" fill="#1f2333"/>
+    <path d="M-22 -18 L22 26" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="358" y="28" font-family="Arial" font-size="12" font-weight="bold" fill="#fff">Works offline</text>
+</svg>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An introduction to Progressive Web Apps (PWAs): what they are, how they work and why they matter.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>Progressive Web Apps — Home</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Home page: cover, abstract, key terms, table of contents ===== -->
+  <main id="main" class="page">
+    <div class="content">
+
+      <!-- Hero banner: text and illustration sit side by side on wider screens -->
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="tagline">IT 3203 Research Project</p>
+          <h1 id="page-title">Progressive Web Apps</h1>
+          <p>One codebase that runs in any browser, installs like an app, and keeps
+            working when the network does not.</p>
+          <a class="btn btn-light" href="concepts.html">Start with the key concepts</a>
+        </div>
+        <!-- Responsive image: the browser picks the smallest PNG that is
+             sharp enough for the screen (srcset + sizes) -->
+        <img src="images/hero-480.png"
+             srcset="images/hero-480.png 480w, images/hero-960.png 960w"
+             sizes="(min-width: 960px) 380px, (min-width: 600px) 40vw, 90vw"
+             width="480" height="340"
+             alt="A laptop and a phone running the same web app, with an install button and an offline badge">
+      </section>
+
+      <!-- Abstract -->
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>A <strong>Progressive Web App (PWA)</strong> is a website built with ordinary
+          web technologies (HTML, CSS and JavaScript) that adds a few modern browser
+          features so it behaves like an installed application. The term was coined in
+          2015 by designer Frances Berriman and Google Chrome engineer Alex Russell to
+          describe apps that use <em>service workers</em> and <em>web app manifests</em>
+          to let users "upgrade" a website into an app on their device.</p>
+        <p>This site explains how PWAs work, how they cache content so they load fast and
+          work offline, and how they compare with native iOS and Android apps in 2026.
+          It closes with real-world results from companies such as Twitter, Starbucks and
+          Pinterest.</p>
+      </section>
+
+      <!-- Key terms -->
+      <section aria-labelledby="terms">
+        <h2 id="terms">Key terms</h2>
+        <ul class="term-list">
+          <li>Service worker</li>
+          <li>Web app manifest</li>
+          <li>HTTPS / secure context</li>
+          <li>Cache Storage API</li>
+          <li>App shell</li>
+          <li>Progressive enhancement</li>
+          <li>Installability</li>
+          <li>Web push</li>
+        </ul>
+      </section>
+
+      <!-- Table of contents: one card per page -->
+      <section aria-labelledby="contents">
+        <h2 id="contents">Table of contents</h2>
+        <div class="card-grid three">
+          <article class="card">
+            <h3><a href="concepts.html">1. Key Concepts</a></h3>
+            <p>Seven ideas you need before reading the rest of the site.</p>
+          </article>
+          <article class="card">
+            <h3><a href="how-pwas-work.html">2. How PWAs Work</a></h3>
+            <p>The manifest, the service worker lifecycle, HTTPS and installation.</p>
+          </article>
+          <article class="card">
+            <h3><a href="offline-caching.html">3. Offline &amp; Caching</a></h3>
+            <p>Five caching strategies and when to use each one.</p>
+          </article>
+          <article class="card">
+            <h3><a href="pwa-vs-native.html">4. PWA vs Native</a></h3>
+            <p>Strengths, limits, platform support and case studies.</p>
+          </article>
+          <article class="card">
+            <h3><a href="references.html">5. References</a></h3>
+            <p>Every source used here, plus tutorials for going further.</p>
+          </article>
+          <article class="card">
+            <h3><a href="about.html">6. About</a></h3>
+            <p>About the author and this class project.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Quick facts table -->
+      <section aria-labelledby="facts">
+        <h2 id="facts">PWAs at a glance</h2>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Quick facts about Progressive Web Apps</caption>
+            <thead>
+              <tr><th>Question</th><th>Short answer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Question">Built with</td><td data-label="Answer">HTML, CSS, JavaScript and browser APIs</td></tr>
+              <tr><td data-label="Question">Distributed through</td><td data-label="Answer">A URL; app stores are optional</td></tr>
+              <tr><td data-label="Question">Minimum requirements</td><td data-label="Answer">HTTPS, a web app manifest and (for offline use) a service worker</td></tr>
+              <tr><td data-label="Question">Runs on</td><td data-label="Answer">Any modern browser; installable on Android, iOS, Windows, macOS, ChromeOS and Linux</td></tr>
+              <tr><td data-label="Question">Term coined</td><td data-label="Answer">2015, by Frances Berriman and Alex Russell</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>

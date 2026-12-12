@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About Sami Melles and this IT 3203 web development class project.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>About the Author and Project — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== About the author and the project ===== -->
+  <main id="main" class="page">
+    <div class="content">
+      <h1>About</h1>
+
+      <!-- Author profile: photo beside text on wider screens -->
+      <section class="card profile" aria-labelledby="author">
+        <img src="images/avatar.svg" width="160" height="160" alt="Avatar with the initials SM">
+        <div>
+          <h2 id="author">Sami Melles</h2>
+          <p><strong>Major:</strong> Data Analysis<br>
+             <strong>Course:</strong> IT 3203 Introduction to Web Development</p>
+          <!-- TODO (Sami): replace this paragraph with your own short bio -->
+          <p>[Short bio: a few sentences about your background, interests, and goals.]</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 id="skills">Skills and interests</h2>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Mini resume</caption>
+            <thead>
+              <tr><th>Area</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Area">Data analysis</td><td data-label="Details">[e.g. Excel, SQL, Python, Tableau]</td></tr>
+              <tr><td data-label="Area">Web development</td><td data-label="Details">HTML5, CSS3 (flexbox, grid, media queries), JavaScript</td></tr>
+              <tr><td data-label="Area">Tools</td><td data-label="Details">Git, GitHub Pages, VS Code, Chrome DevTools</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="project">
+        <h2 id="project">About this project</h2>
+        <p>This website is the semester project for IT 3203 at Kennesaw State University.
+          It presents research on Progressive Web Apps. This first version (Milestone 1)
+          builds the site structure with HTML and CSS; later milestones add a quiz and
+          more research.</p>
+        <p>The site uses one stylesheet (<code>css/styles.css</code>) and a small script
+          (<code>js/script.js</code>) for the phone menu button. It is hosted on GitHub Pages.</p>
+        <p>Why this topic? Data is only useful if people can reach it, and PWAs are one of
+          the cheapest ways to put data tools and dashboards on any device, online or offline.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>

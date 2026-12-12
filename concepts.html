@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Seven key concepts behind Progressive Web Apps, from service workers to the app shell.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>Key Concepts — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html" class="active" aria-current="page">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Key concepts page: seven numbered concept cards ===== -->
+  <main id="main" class="page with-toc">
+
+    <!-- Section list: sidebar on desktops, box at the top on phones -->
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#pwa">Progressive Web App</a></li>
+        <li><a href="#progressive-enhancement">Progressive enhancement</a></li>
+        <li><a href="#manifest">Web app manifest</a></li>
+        <li><a href="#service-worker">Service worker</a></li>
+        <li><a href="#secure-context">HTTPS / secure context</a></li>
+        <li><a href="#cache-api">Cache Storage API</a></li>
+        <li><a href="#app-shell">App shell model</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+      <h1>Key Concepts</h1>
+      <p>These seven concepts appear throughout the site. Read them first; the research
+        pages build on them.</p>
+
+      <figure>
+        <img src="images/pwa-pillars.svg" width="720" height="300"
+             alt="Diagram: the web app manifest, the service worker and HTTPS sit on top of a responsive website and together create an installable, reliable app experience">
+        <figcaption>Figure 1. The three technical building blocks of a PWA rest on an ordinary responsive website.</figcaption>
+      </figure>
+
+      <article id="pwa" class="card concept" data-num="1">
+        <h2>Progressive Web App (PWA)</h2>
+        <p>A web application that uses modern browser features to give users an experience
+          close to a platform-specific (native) app, while still being a normal website
+          reachable by URL. A PWA can be installed, can work offline, and can integrate
+          with the operating system, but it does not need an app store.</p>
+      </article>
+
+      <article id="progressive-enhancement" class="card concept" data-num="2">
+        <h2>Progressive enhancement</h2>
+        <p>The design strategy behind the "progressive" in PWA. You start with a core
+          experience that works in every browser, then <em>add</em> advanced features
+          only when the browser supports them. A user on an old browser still gets a working
+          site; a user on a modern browser also gets offline support and installation.</p>
+        <pre><code>// Only register a service worker if the browser supports it
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js");
+}</code></pre>
+      </article>
+
+      <article id="manifest" class="card concept" data-num="3">
+        <h2>Web app manifest</h2>
+        <p>A small JSON file, linked from every page with
+          <code>&lt;link rel="manifest"&gt;</code>, that tells the browser how the app should
+          look and behave once installed: its name, icons, theme color, start URL and
+          <em>display mode</em> (for example <code>standalone</code>, which hides the browser's
+          address bar).</p>
+      </article>
+
+      <article id="service-worker" class="card concept" data-num="4">
+        <h2>Service worker</h2>
+        <p>A JavaScript file that the browser runs in the background, on its own thread,
+          separate from the web page. It sits between the page and the network like a
+          programmable proxy: it can intercept every request, answer from a cache, and
+          receive push messages even when the page is closed. It has no access to the DOM.</p>
+      </article>
+
+      <article id="secure-context" class="card concept" data-num="5">
+        <h2>HTTPS and the secure context</h2>
+        <p>Because a service worker can intercept and rewrite responses, browsers only allow
+          it on pages served over HTTPS (or from <code>localhost</code> during development).
+          This prevents an attacker on the network from injecting a malicious worker.
+          GitHub Pages serves every site over HTTPS, so this site meets the requirement.</p>
+      </article>
+
+      <article id="cache-api" class="card concept" data-num="6">
+        <h2>Cache Storage API</h2>
+        <p>A browser storage area for pairs of HTTP requests and responses. A service worker
+          uses it to save HTML, CSS, JavaScript, images and data on the device, then serve them
+          instantly or offline. Unlike the browser's automatic HTTP cache, the developer
+          decides exactly what goes in and when it is replaced.</p>
+      </article>
+
+      <article id="app-shell" class="card concept" data-num="7">
+        <h2>App shell model</h2>
+        <p>An architecture that splits the interface into a <strong>shell</strong> (header,
+          menu, layout, styles and scripts) and <strong>content</strong> (articles, data).
+          The shell is cached when the service worker installs, so it appears instantly on
+          every visit; the content is then loaded into it.</p>
+        <figure>
+          <img src="images/app-shell.svg" width="560" height="300"
+               alt="A phone showing a cached header and menu, with an empty content area that is filled from the network">
+          <figcaption>Figure 2. The cached app shell loads first; dynamic content fills the middle.</figcaption>
+        </figure>
+      </article>
+
+      <div class="page-nav">
+        <a class="btn btn-outline" href="index.html">&larr; Home</a>
+        <a class="btn" href="how-pwas-work.html">Next: How PWAs Work &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The web app manifest, service worker lifecycle, HTTPS and installation explained.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>How PWAs Work — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html" class="active" aria-current="page">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Research page 1: how PWAs work ===== -->
+  <main id="main" class="page with-toc">
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#manifest">The web app manifest</a></li>
+        <li><a href="#service-workers">Service workers</a></li>
+        <li><a href="#lifecycle">The service worker lifecycle</a></li>
+        <li><a href="#https">Why HTTPS is required</a></li>
+        <li><a href="#install">Installation</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+      <h1>How PWAs Work</h1>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>A PWA is not a new language or framework. It is a normal website that adds
+          three pieces: a <strong>web app manifest</strong>, a <strong>service worker</strong>,
+          and delivery over <strong>HTTPS</strong>. Each piece unlocks a capability:</p>
+        <ul>
+          <li><strong>Manifest</strong> &rarr; the app can be installed and launched like a native app.</li>
+          <li><strong>Service worker</strong> &rarr; the app loads fast, works offline and can receive push messages.</li>
+          <li><strong>HTTPS</strong> &rarr; the browser trusts the app enough to allow the service worker.</li>
+        </ul>
+        <p>Because these are added on top of a working site, the same code still serves
+          visitors whose browsers lack one of the features. This is the
+          <a href="concepts.html#progressive-enhancement">progressive enhancement</a>
+          idea in practice.</p>
+      </section>
+
+      <section id="manifest">
+        <h2>The web app manifest</h2>
+        <p>The manifest is a JSON file. The browser reads it to decide what to show on the
+          home screen, in the app switcher and on the splash screen when the app launches.
+          A minimal manifest looks like this (this site uses a similar
+          <code>manifest.json</code>):</p>
+        <pre><code>{
+  "name": "Progressive Web Apps Guide",
+  "short_name": "PWA Guide",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#3b2f8f",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}</code></pre>
+
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Common manifest members</caption>
+            <thead>
+              <tr><th>Member</th><th>Purpose</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Member"><code>name</code> / <code>short_name</code></td>
+                  <td data-label="Purpose">Full name and the shorter label used under the home-screen icon</td>
+                  <td data-label="Example">"PWA Guide"</td></tr>
+              <tr><td data-label="Member"><code>start_url</code></td>
+                  <td data-label="Purpose">Page opened when the installed app is launched</td>
+                  <td data-label="Example">"index.html"</td></tr>
+              <tr><td data-label="Member"><code>display</code></td>
+                  <td data-label="Purpose">How much browser interface to show</td>
+                  <td data-label="Example">fullscreen, standalone, minimal-ui, browser</td></tr>
+              <tr><td data-label="Member"><code>icons</code></td>
+                  <td data-label="Purpose">Images for the home screen and splash screen</td>
+                  <td data-label="Example">192px and 512px PNG</td></tr>
+              <tr><td data-label="Member"><code>theme_color</code></td>
+                  <td data-label="Purpose">Color of the title bar / status bar</td>
+                  <td data-label="Example">"#3b2f8f"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="service-workers">
+        <h2>Service workers</h2>
+        <p>A service worker is a script that the browser runs on a separate thread from the
+          page. Its job is to react to <em>events</em>: when the app requests a file, the
+          browser fires a <code>fetch</code> event inside the worker, and the worker decides
+          how to answer: from a local cache, from the network, or a mix of both. Because the
+          worker is event-driven, the browser can stop it when idle and start it again
+          when needed, which saves battery.</p>
+        <p>Key properties of a service worker:</p>
+        <ul>
+          <li>It runs in the background and has <strong>no access to the DOM</strong>; it talks
+            to pages with <code>postMessage()</code>.</li>
+          <li>It is fully <strong>asynchronous</strong> and uses Promises
+            (<code>fetch()</code>, <code>caches.open()</code>).</li>
+          <li>It controls only pages inside its <strong>scope</strong>, which by default is the
+            folder that contains the worker file.</li>
+          <li>It keeps working for future visits, even after the tab is closed.</li>
+        </ul>
+        <p>Registering one takes a few lines of JavaScript in the page:</p>
+        <pre><code>// main page script
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(reg => console.log("Service worker scope:", reg.scope))
+      .catch(err => console.error("Registration failed:", err));
+  });
+}</code></pre>
+      </section>
+
+      <section id="lifecycle">
+        <h2>The service worker lifecycle</h2>
+        <p>A service worker moves through a fixed series of states. Understanding them explains
+          why an update to your site sometimes does not appear until all tabs are closed.</p>
+        <figure>
+          <img src="images/sw-lifecycle.svg" width="760" height="240"
+               alt="Lifecycle diagram: register, install, waiting, activate, then controlling pages; a new version starts the cycle again">
+          <figcaption>Figure 3. The service worker lifecycle.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Lifecycle events and what to do in each</caption>
+            <thead>
+              <tr><th>Stage</th><th>When it happens</th><th>Typical work</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Stage"><code>install</code></td>
+                  <td data-label="When">The browser downloads a new or changed <code>sw.js</code></td>
+                  <td data-label="Work">Precache the app shell (HTML, CSS, JS, icons)</td></tr>
+              <tr><td data-label="Stage">waiting</td>
+                  <td data-label="When">An older worker still controls open tabs</td>
+                  <td data-label="Work">Nothing; or call <code>skipWaiting()</code> to take over now</td></tr>
+              <tr><td data-label="Stage"><code>activate</code></td>
+                  <td data-label="When">The old worker is gone</td>
+                  <td data-label="Work">Delete outdated caches; <code>clients.claim()</code></td></tr>
+              <tr><td data-label="Stage"><code>fetch</code></td>
+                  <td data-label="When">Every request from a controlled page</td>
+                  <td data-label="Work">Apply a <a href="offline-caching.html">caching strategy</a></td></tr>
+              <tr><td data-label="Stage"><code>push</code> / <code>sync</code></td>
+                  <td data-label="When">A server message arrives / connectivity returns</td>
+                  <td data-label="Work">Show a notification / send queued data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>An install handler that precaches the shell looks like this:</p>
+        <pre><code>// sw.js
+const CACHE = "pwa-guide-v1";
+const SHELL = ["/", "/index.html", "/css/styles.css", "/js/script.js"];
+
+self.addEventListener("install", event => {
+  // Keep the worker in "installing" until every file is cached
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
+});
+
+self.addEventListener("activate", event => {
+  // Remove caches from older versions
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+  );
+});</code></pre>
+        <div class="callout">
+          <p><strong>Tip:</strong> the service worker's <code>install</code> event is not the
+            same as the user installing the app. The worker installs the first time anyone
+            visits the site, whether or not they ever add it to their home screen.</p>
+        </div>
+      </section>
+
+      <section id="https">
+        <h2>Why HTTPS is required</h2>
+        <p>A service worker can rewrite any response for the pages it controls, and it
+          persists between visits. If an attacker could inject one over an insecure
+          connection, they could control the site for that user long after. Browsers therefore
+          register service workers only in a <strong>secure context</strong>: HTTPS, or
+          <code>localhost</code> for development. Free hosting such as GitHub Pages and
+          free certificates such as Let's Encrypt make this easy to meet.</p>
+      </section>
+
+      <section id="install">
+        <h2>Installation</h2>
+        <p>When a site has a valid manifest and is served securely, browsers let the user
+          install it. How this looks depends on the platform:</p>
+        <ul>
+          <li><strong>Chrome and Edge (desktop and Android):</strong> an install icon in the address
+            bar or an "Install app" menu item. Sites can also show their own install button by
+            listening for the <code>beforeinstallprompt</code> event.</li>
+          <li><strong>Safari on iPhone and iPad:</strong> Share &rarr; Add to Home Screen. Safari does
+            not fire <code>beforeinstallprompt</code>, so sites must explain the steps.</li>
+          <li><strong>Safari on macOS:</strong> File &rarr; Add to Dock.</li>
+        </ul>
+        <p>Once installed, the app gets its own icon and window, appears in the task switcher,
+          and opens at <code>start_url</code> in the chosen display mode.</p>
+      </section>
+
+      <div class="page-nav">
+        <a class="btn btn-outline" href="concepts.html">&larr; Key Concepts</a>
+        <a class="btn" href="offline-caching.html">Next: Offline &amp; Caching &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>

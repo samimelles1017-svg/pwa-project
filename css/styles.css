@@ -1,0 +1,762 @@
+/* ==========================================================================
+   styles.css — single stylesheet for the "Progressive Web Apps" project site
+   IT 3203 Web Development Project — Sami Melles
+
+   Organization
+     1. Design tokens (CSS custom properties)
+     2. Base / reset (element selectors)
+     3. Layout: header, site menu, main grid, footer
+     4. Content components: hero, cards, figures, tables, code, callouts
+     5. Media queries (mobile-first: base = phones,
+        then >= 600px tablets, >= 960px desktops)
+     6. Print and reduced-motion preferences
+
+   Mobile-first approach: every rule outside a media query is written for
+   the smallest screen. Wider screens only ADD layout (columns, horizontal
+   menu) through min-width media queries in section 6.
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS ------------------------------------------------------- */
+:root {
+  --color-primary: #3b2f8f;       /* deep indigo: header, headings */
+  --color-primary-dark: #261d63;
+  --color-accent: #0f8b8d;        /* teal: links, buttons */
+  --color-accent-dark: #0a6668;
+  --color-bg: #f6f7fb;            /* page background */
+  --color-surface: #ffffff;       /* cards, panels */
+  --color-text: #1f2333;
+  --color-muted: #5b6178;
+  --color-border: #dde0ea;
+  --color-pass: #1b7a3e;          /* green: pros list ticks */
+  --color-pass-bg: #e5f5eb;
+  --color-fail: #b3261e;          /* red: cons list crosses */
+  --color-fail-bg: #fdecea;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fff4dc;
+
+  --font-body: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-code: "Cascadia Code", Consolas, "Courier New", monospace;
+
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(31, 35, 51, 0.08);
+  --space: 1rem;                  /* base spacing unit */
+  --max-width: 72rem;             /* readable maximum content width */
+}
+
+/* 2. BASE / RESET -------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;         /* padding/border included in width */
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* stop iOS from inflating text */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;                /* 16px: readable on phones, no zoom needed */
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.25;
+  margin: 1.5em 0 0.5em;
+}
+
+h1 { font-size: 1.75rem; margin-top: 0; }   /* fluid sizes grow in media queries */
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+/* Fluid media: images never overflow their container on small screens */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Link states, including the required hover effect */
+a {
+  color: var(--color-accent-dark);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline double;
+}
+
+/* Visible keyboard focus for accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* 3. LAYOUT -------------------------------------------------------------- */
+
+/* Header: brand + menu button side by side using flexbox */
+.site-header {
+  background-color: var(--color-primary);
+  color: #fff;
+  position: sticky;               /* menu stays reachable while scrolling */
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.6rem var(--space);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: #d9f4f4;
+}
+
+/* Hamburger button: shown on phones, hidden on desktop (section 6) */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;               /* 44px minimum touch target */
+  min-width: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Three-bar icon drawn with CSS borders */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-icon::before { top: -6px; }
+.menu-icon::after  { top: 6px; }
+
+/* Site menu: vertical list on phones, collapsed until the button is pressed */
+.site-nav {
+  width: 100%;
+  display: none;                  /* JS adds .open to show it */
+}
+
+.site-nav.open {
+  display: block;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.75rem 0.5rem;        /* tall rows = easy tapping */
+  color: #fff;
+  text-decoration: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* Current page marker (class selector) */
+.site-nav a.active {
+  background-color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* Main area: single column on phones; becomes a grid with a sidebar
+   on desktops (see section 6) */
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.25rem var(--space) 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.content {
+  min-width: 0;                   /* lets wide children (tables, code) scroll */
+}
+
+/* On-page section list (sidebar on desktop, box on top on phones) */
+.toc {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  align-self: start;
+}
+
+.toc h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.toc li {
+  margin-bottom: 0.35rem;
+}
+
+/* Footer: class-project note and link to the course website */
+.site-footer {
+  background-color: var(--color-primary-dark);
+  color: #e6e4f5;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem var(--space);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer a {
+  color: #9be3e4;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* 4. CONTENT COMPONENTS -------------------------------------------------- */
+
+/* Hero banner on the home page */
+.hero {
+  background: linear-gradient(135deg, #3b2f8f, #0f8b8d);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+
+.hero h1 {
+  color: #fff;
+}
+
+.hero p {
+  font-size: 1.05rem;
+}
+
+.hero .tagline {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  margin-bottom: 0.25rem;
+}
+
+/* Button-styled link */
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  color: #fff;
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: #fff;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-light {
+  background-color: #fff;
+  color: var(--color-primary);
+  border-color: #fff;
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  background-color: #d9f4f4;
+  border-color: #d9f4f4;
+  color: var(--color-primary);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-accent-dark);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Generic white panel */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* Card grid: 1 column on phones, 2-3 on larger screens (section 6) */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+/* Key-term chips on the home page */
+.term-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.term-list li {
+  background: #ebe8fb;
+  color: var(--color-primary);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+/* Numbered concept cards: the number sits in a circle (attribute + pseudo) */
+.concept {
+  position: relative;
+  padding-left: 4rem;
+}
+
+.concept[data-num]::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 1.1rem;
+  top: 1.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+}
+
+/* Figures with captions */
+figure {
+  margin: 1.5rem 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+figure img {
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Callout boxes */
+.callout {
+  border-left: 5px solid var(--color-accent);
+  background: #e7f6f6;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1.25rem 0;
+}
+
+.callout.warning {
+  border-left-color: var(--color-warn);
+  background: var(--color-warn-bg);
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tables ---------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;               /* fallback: wide tables scroll sideways */
+  margin: 1rem 0 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+}
+
+thead th {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f3f2fb;      /* zebra striping (pseudo-class selector) */
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  padding-bottom: 0.4rem;
+  color: var(--color-muted);
+}
+
+/* Stacked tables on phones: each row becomes a card and every cell shows
+   its column name taken from the data-label attribute. Applies only below
+   600px (the rule is cancelled for wider screens in section 6). */
+@media (max-width: 599px) {
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);          /* hidden visually, kept for screen readers */
+  }
+
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .stack-table tr {
+    margin-bottom: 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .stack-table td {
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .stack-table td:last-child {
+    border-bottom: none;
+  }
+
+  .stack-table caption {
+    display: block;               /* keep the caption full width when stacked */
+    width: 100%;
+  }
+
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: var(--color-primary);
+  }
+}
+
+/* Code samples ------------------------------------------------------------ */
+code {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  background: #ebe8fb;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+pre {
+  background: #1e1b3a;
+  color: #e9e7ff;
+  padding: 1rem;
+  border-radius: var(--radius);
+  overflow-x: auto;               /* long lines scroll instead of breaking layout */
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 1rem 0 1.5rem;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Pros and cons lists */
+.pros li::marker { content: "✔ "; color: var(--color-pass); }
+.cons li::marker { content: "✖ "; color: var(--color-fail); }
+
+/* Next/previous page links at the bottom of research pages */
+.page-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* About page profile */
+.profile {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.profile img {
+  width: 140px;
+  border-radius: 50%;
+  border: 4px solid var(--color-accent);
+}
+
+/* Reference list */
+.ref-list li {
+  margin-bottom: 0.8rem;
+}
+
+.ref-list .ref-note {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* 5. MEDIA QUERIES (mobile-first) ---------------------------------------- */
+
+/* --- Tablets and small laptops: 600px and wider --- */
+@media (min-width: 600px) {
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.55rem; }
+
+  .page {
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .hero {
+    padding: 2rem;
+    grid-template-columns: 3fr 2fr;   /* text beside illustration */
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .profile {
+    grid-template-columns: 160px 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+/* --- Desktops: 960px and wider --- */
+@media (min-width: 960px) {
+  h1 { font-size: 2.4rem; }
+
+  /* Menu becomes a horizontal bar; hamburger button is hidden */
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .site-nav.open {
+    display: block;
+    width: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  .site-nav a {
+    border-top: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  /* Two-column page: section list on the left, article on the right */
+  .page.with-toc {
+    grid-template-columns: 15rem 1fr;
+  }
+
+  .page.with-toc .toc {
+    position: sticky;
+    top: 5rem;
+  }
+
+  .card-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero {
+    padding: 2.5rem 3rem;
+  }
+}
+
+/* 6. USER PREFERENCES ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .toc {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+
+/* Spacing for stacked cards (concept cards, profile) */
+.card h2 {
+  margin-top: 0;
+}
+
+.concept,
+.profile {
+  margin-bottom: 1rem;
+}

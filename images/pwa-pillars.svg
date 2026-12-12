@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="The three building blocks of a PWA: web app manifest, service worker and HTTPS, supporting the installable, reliable app experience">
+  <rect x="20" y="20" width="680" height="60" rx="10" fill="#3b2f8f"/>
+  <text x="360" y="58" text-anchor="middle" font-family="Georgia" font-size="22" fill="#fff">Installable, reliable, app-like experience</text>
+  <g font-family="Arial" text-anchor="middle">
+    <rect x="40" y="100" width="190" height="150" rx="10" fill="#fff" stroke="#0f8b8d" stroke-width="3"/>
+    <text x="135" y="140" font-size="20" font-weight="bold" fill="#0a6668">Manifest</text>
+    <text x="135" y="170" font-size="14" fill="#1f2333">manifest.json</text>
+    <text x="135" y="195" font-size="13" fill="#5b6178">name, icons, colors,</text>
+    <text x="135" y="214" font-size="13" fill="#5b6178">start_url, display</text>
+    <rect x="265" y="100" width="190" height="150" rx="10" fill="#fff" stroke="#0f8b8d" stroke-width="3"/>
+    <text x="360" y="140" font-size="20" font-weight="bold" fill="#0a6668">Service worker</text>
+    <text x="360" y="170" font-size="14" fill="#1f2333">sw.js</text>
+    <text x="360" y="195" font-size="13" fill="#5b6178">caching, offline,</text>
+    <text x="360" y="214" font-size="13" fill="#5b6178">push, background tasks</text>
+    <rect x="490" y="100" width="190" height="150" rx="10" fill="#fff" stroke="#0f8b8d" stroke-width="3"/>
+    <text x="585" y="140" font-size="20" font-weight="bold" fill="#0a6668">HTTPS</text>
+    <text x="585" y="170" font-size="14" fill="#1f2333">secure context</text>
+    <text x="585" y="195" font-size="13" fill="#5b6178">required for service</text>
+    <text x="585" y="214" font-size="13" fill="#5b6178">workers (localhost ok)</text>
+  </g>
+  <rect x="20" y="262" width="680" height="22" rx="6" fill="#d0cdea"/>
+  <text x="360" y="278" text-anchor="middle" font-family="Arial" font-size="13" fill="#3b2f8f">Foundation: a responsive website built with HTML, CSS and JavaScript</text>
+</svg>

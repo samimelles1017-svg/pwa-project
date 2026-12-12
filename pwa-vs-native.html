@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How PWAs compare with native apps, platform support in 2026, and real-world case studies.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>PWA vs Native Apps — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html" class="active" aria-current="page">PWA vs Native</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Research page 3: PWA vs native apps, support, case studies ===== -->
+  <main id="main" class="page with-toc">
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#comparison">Three ways to build an app</a></li>
+        <li><a href="#pros-cons">Strengths and limits</a></li>
+        <li><a href="#support">Platform support in 2026</a></li>
+        <li><a href="#ios">The iPhone story</a></li>
+        <li><a href="#case-studies">Case studies</a></li>
+        <li><a href="#when-to-choose">When to choose a PWA</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+      <h1>PWA vs Native Apps</h1>
+
+      <section id="comparison">
+        <h2>Three ways to build an app</h2>
+        <p>An organization that wants to reach phone users usually weighs three options:
+          a regular website, a native app written for each platform (Swift for iOS, Kotlin
+          for Android), or a PWA. The table compares them on the points that matter most.</p>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Website vs PWA vs native app</caption>
+            <thead>
+              <tr><th>Feature</th><th>Regular website</th><th>PWA</th><th>Native app</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Feature">Codebases needed</td><td data-label="Website">One</td>
+                  <td data-label="PWA">One</td><td data-label="Native">One per platform</td></tr>
+              <tr><td data-label="Feature">How users get it</td><td data-label="Website">Visit a URL</td>
+                  <td data-label="PWA">Visit a URL, optionally install</td><td data-label="Native">App store download</td></tr>
+              <tr><td data-label="Feature">Typical size</td><td data-label="Website">Small</td>
+                  <td data-label="PWA">Hundreds of KB</td><td data-label="Native">Tens to hundreds of MB</td></tr>
+              <tr><td data-label="Feature">Works offline</td><td data-label="Website">No</td>
+                  <td data-label="PWA">Yes, with a service worker</td><td data-label="Native">Yes</td></tr>
+              <tr><td data-label="Feature">Home-screen icon</td><td data-label="Website">Bookmark only</td>
+                  <td data-label="PWA">Yes</td><td data-label="Native">Yes</td></tr>
+              <tr><td data-label="Feature">Push notifications</td><td data-label="Website">Desktop and Android only</td>
+                  <td data-label="PWA">Yes (iOS: installed apps only)</td><td data-label="Native">Yes</td></tr>
+              <tr><td data-label="Feature">Updates</td><td data-label="Website">Instant</td>
+                  <td data-label="PWA">Instant (next visit)</td><td data-label="Native">Store review, user updates</td></tr>
+              <tr><td data-label="Feature">Search-engine visible</td><td data-label="Website">Yes</td>
+                  <td data-label="PWA">Yes</td><td data-label="Native">No (store listing only)</td></tr>
+              <tr><td data-label="Feature">Full hardware access</td><td data-label="Website">Limited</td>
+                  <td data-label="PWA">Growing, but limited</td><td data-label="Native">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pros-cons">
+        <h2>Strengths and limits</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Strengths</h3>
+            <ul class="pros">
+              <li>One codebase for every platform lowers cost.</li>
+              <li>No app store approval; updates go live on the next visit.</li>
+              <li>Tiny download, important where data is expensive.</li>
+              <li>Linkable and indexed by search engines.</li>
+              <li>Works offline and on weak connections.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Limits</h3>
+            <ul class="cons">
+              <li>Uneven support: iOS lacks background sync and some APIs.</li>
+              <li>Less discoverable: many users don't know "Add to Home Screen" exists.</li>
+              <li>Limited access to hardware such as Bluetooth or NFC on some platforms.</li>
+              <li>Browsers may clear cached data when storage is low.</li>
+              <li>Heavy 3D games and processing-intensive apps still favor native code.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="support">
+        <h2>Platform support in 2026</h2>
+        <p>The core pieces (manifest, service worker and Cache Storage) work in every major
+          browser. Differences appear in installation and advanced background features.</p>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>PWA feature support by platform (late 2026)</caption>
+            <thead>
+              <tr><th>Feature</th><th>Chrome / Edge (Android, desktop)</th><th>Safari (iOS / iPadOS)</th><th>Firefox</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Feature">Service worker and offline</td><td data-label="Chrome / Edge">Yes</td>
+                  <td data-label="Safari iOS">Yes (since iOS 11.3, 2018)</td><td data-label="Firefox">Yes</td></tr>
+              <tr><td data-label="Feature">Install to home screen</td><td data-label="Chrome / Edge">Yes, with install prompt</td>
+                  <td data-label="Safari iOS">Yes, manual (Share menu)</td><td data-label="Firefox">Android yes; desktop limited</td></tr>
+              <tr><td data-label="Feature">Web push</td><td data-label="Chrome / Edge">Yes</td>
+                  <td data-label="Safari iOS">Installed apps only (iOS 16.4+)</td><td data-label="Firefox">Yes</td></tr>
+              <tr><td data-label="Feature">App icon badges</td><td data-label="Chrome / Edge">Yes (desktop)</td>
+                  <td data-label="Safari iOS">Yes (iOS 16.4+)</td><td data-label="Firefox">No</td></tr>
+              <tr><td data-label="Feature">Background sync</td><td data-label="Chrome / Edge">Yes</td>
+                  <td data-label="Safari iOS">No</td><td data-label="Firefox">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="callout warning">Browser support changes several times a year. Check
+          <a href="https://caniuse.com/serviceworkers">Can I use</a> or
+          <a href="https://firt.dev/notes/pwa-ios/">firt.dev's iOS PWA notes</a> before
+          relying on a feature.</p>
+      </section>
+
+      <section id="ios">
+        <h2>The iPhone story</h2>
+        <p>Apple has been the slowest platform to adopt PWA features, which shaped how many
+          companies view PWAs. Because every iOS browser must use Apple's WebKit engine,
+          Safari's support sets the limit for all of them. Key steps:</p>
+        <ul>
+          <li><strong>2008:</strong> home-screen web clips and a full-screen mode for sites that request it.</li>
+          <li><strong>2018 (iOS 11.3):</strong> service workers and web app manifests arrive.</li>
+          <li><strong>2023 (iOS 16.4):</strong> web push notifications and badges for home-screen web
+            apps, and other browsers can offer "Add to Home Screen".</li>
+          <li><strong>2025 (iOS 18.4):</strong> Declarative Web Push and Screen Wake Lock.</li>
+          <li><strong>iOS 26:</strong> sites added to the home screen open as web apps by default.</li>
+        </ul>
+        <p>Even now, push notifications on iPhone work only after the user adds the PWA to the
+          home screen; a visitor in a Safari tab cannot subscribe.</p>
+      </section>
+
+      <section id="case-studies">
+        <h2>Case studies</h2>
+        <p>Several large companies published results after launching PWAs. Most of these
+          launches date from 2017-2018, when PWAs were new, but they remain the
+          most-cited evidence.</p>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Reported results from well-known PWAs</caption>
+            <thead>
+              <tr><th>Company</th><th>Goal</th><th>Reported results</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Company">Twitter (Twitter Lite, 2017)</td>
+                  <td data-label="Goal">Fast, cheap access on 2G/3G networks in emerging markets</td>
+                  <td data-label="Results">65% more pages per session, 75% more Tweets sent, 20% lower bounce rate; about 600&nbsp;KB to load versus a 23.5&nbsp;MB Android app download</td></tr>
+              <tr><td data-label="Company">Starbucks</td>
+                  <td data-label="Goal">Ordering that works with poor connectivity</td>
+                  <td data-label="Results">PWA of about 233&nbsp;KB, roughly 99.8% smaller than the 148&nbsp;MB iOS app</td></tr>
+              <tr><td data-label="Company">Pinterest</td>
+                  <td data-label="Goal">Rebuild a slow mobile website</td>
+                  <td data-label="Results">40% more time spent, 44% more user-generated ad revenue, 60% more core engagements</td></tr>
+              <tr><td data-label="Company">Flipkart (Flipkart Lite)</td>
+                  <td data-label="Goal">Replace its mobile site in India</td>
+                  <td data-label="Results">70% increase in conversions and 40% higher re-engagement</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A common thread: each company served many users on slow networks or low-storage
+          phones, where a small, cache-first web app beats a large native download.</p>
+      </section>
+
+      <section id="when-to-choose">
+        <h2>When to choose a PWA</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>A PWA is a strong fit when&hellip;</h3>
+            <ul>
+              <li>the product is mainly content, shopping, booking or forms;</li>
+              <li>users arrive from search or shared links;</li>
+              <li>many users have slow networks or little storage;</li>
+              <li>the team cannot maintain separate iOS and Android apps.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Native is safer when&hellip;</h3>
+            <ul>
+              <li>the app needs deep hardware access or heavy background work;</li>
+              <li>reliable iPhone notifications for all users are essential;</li>
+              <li>the app is a graphics-heavy game;</li>
+              <li>app-store presence is a key part of marketing.</li>
+            </ul>
+          </div>
+        </div>
+        <p>Many companies choose both: a PWA for reach and first contact, and a native app for
+          their most engaged users.</p>
+      </section>
+
+      <div class="page-nav">
+        <a class="btn btn-outline" href="offline-caching.html">&larr; Offline &amp; Caching</a>
+        <a class="btn" href="references.html">Next: References &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>

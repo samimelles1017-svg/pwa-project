@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- IT 3203 Web Development Project: Progressive Web Apps | Author: Sami Melles -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Responsive design: use the device width and do not zoom out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Caching strategies for PWAs: cache first, network first, stale-while-revalidate and more.">
+  <meta name="theme-color" content="#3b2f8f">
+  <title>Offline and Caching Strategies — Progressive Web Apps</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- One external stylesheet shared by every page -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- One external script; defer = run after the HTML is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Site header and main menu (same on every page) ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>PWA Guide</span>
+      </a>
+      <!-- Menu button: visible on phones/tablets only (see styles.css) -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="concepts.html">Key Concepts</a></li>
+          <li><a href="how-pwas-work.html">How PWAs Work</a></li>
+          <li><a href="offline-caching.html" class="active" aria-current="page">Offline &amp; Caching</a></li>
+          <li><a href="pwa-vs-native.html">PWA vs Native</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Research page 2: offline support and caching strategies ===== -->
+  <main id="main" class="page with-toc">
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#why-cache">Why cache?</a></li>
+        <li><a href="#tools">The three APIs</a></li>
+        <li><a href="#when">When to cache</a></li>
+        <li><a href="#strategies">Five caching strategies</a></li>
+        <li><a href="#choosing">Choosing a strategy</a></li>
+        <li><a href="#offline-page">An offline fallback page</a></li>
+        <li><a href="#updates">Keeping caches fresh</a></li>
+      </ol>
+    </nav>
+
+    <div class="content">
+      <h1>Offline Support and Caching Strategies</h1>
+
+      <section id="why-cache">
+        <h2>Why cache?</h2>
+        <p>Every file a web page needs normally comes from the network. On a slow train,
+          a rural 3G connection or in airplane mode, that means a blank screen or the
+          browser's "No internet" dinosaur. Caching resources on the device gives a PWA
+          two benefits:</p>
+        <ul>
+          <li><strong>Reliability:</strong> the app keeps working, fully or partly, without a connection.</li>
+          <li><strong>Speed:</strong> files read from the device appear almost instantly, even on a good connection.</li>
+        </ul>
+        <p>Not every PWA needs a complete offline mode. A stock-trading or cloud-gaming
+          app is useless with old data, but it should still show a friendly message
+          instead of a browser error.</p>
+      </section>
+
+      <section id="tools">
+        <h2>The three APIs</h2>
+        <p>Caching in a PWA is built from three browser APIs that work together:</p>
+        <div class="card-grid three">
+          <div class="card">
+            <h3>Fetch API</h3>
+            <p><code>fetch()</code> requests a resource and returns a Promise of a
+              <code>Response</code>. Available to pages and workers.</p>
+          </div>
+          <div class="card">
+            <h3>Service Worker API</h3>
+            <p>Gives the worker a <code>fetch</code> event for every request, which it can answer
+              with <code>event.respondWith()</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Cache Storage API</h3>
+            <p><code>caches.open()</code>, <code>cache.put()</code> and <code>cache.match()</code>
+              store and look up request/response pairs.</p>
+          </div>
+        </div>
+        <figure>
+          <img src="images/caching-flow.svg" width="700" height="260"
+               alt="The page sends a request; the service worker intercepts it and answers either from Cache Storage on the device or from the network">
+          <figcaption>Figure 4. The service worker sits between the page, the cache and the network.</figcaption>
+        </figure>
+      </section>
+
+      <section id="when">
+        <h2>When to cache</h2>
+        <ol>
+          <li><strong>At install time (precaching):</strong> the files every page needs (the
+            app shell) are downloaded and stored as soon as the worker installs.</li>
+          <li><strong>At run time:</strong> files are stored as the user visits them, inside the
+            <code>fetch</code> handler.</li>
+          <li><strong>On demand:</strong> the page caches something because the user asked, for
+            example a "Save for offline" button on an article.</li>
+        </ol>
+      </section>
+
+      <section id="strategies">
+        <h2>Five caching strategies</h2>
+        <p>A <em>strategy</em> is the rule a service worker follows to answer a request.
+          A real app mixes several, one per type of resource.</p>
+
+        <h3>1. Cache first (cache falling back to network)</h3>
+        <p>Look in the cache; only go to the network if nothing is found. Fastest option,
+          best for files that rarely change, such as fonts, icons and versioned CSS/JS.</p>
+        <pre><code>self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(cached => cached || fetch(event.request))
+  );
+});</code></pre>
+
+        <h3>2. Network first (network falling back to cache)</h3>
+        <p>Try the network so the user sees the newest version; if the request fails, use
+          the cached copy. Good for HTML pages and API data that change often.</p>
+        <pre><code>event.respondWith(
+  fetch(event.request)
+    .then(response => {
+      const copy = response.clone();               // a response can be read only once
+      caches.open(CACHE).then(c => c.put(event.request, copy));
+      return response;
+    })
+    .catch(() => caches.match(event.request))      // offline: use the saved copy
+);</code></pre>
+
+        <h3>3. Stale-while-revalidate</h3>
+        <p>Answer immediately from the cache, and at the same time fetch a fresh copy to
+          update the cache for next time. The user gets speed now and fresh content on the
+          next visit. Good for avatars, article lists and non-critical data.</p>
+
+        <h3>4. Cache only</h3>
+        <p>Answer only from the cache. Used for precached app-shell files that are
+          guaranteed to be there.</p>
+
+        <h3>5. Network only</h3>
+        <p>Always use the network. Required for things that must never be stale or must not
+          be stored, such as payments, analytics pings and log-in requests.</p>
+      </section>
+
+      <section id="choosing">
+        <h2>Choosing a strategy</h2>
+        <div class="table-wrap">
+          <table class="stack-table">
+            <caption>Comparison of caching strategies</caption>
+            <thead>
+              <tr><th>Strategy</th><th>Speed</th><th>Freshness</th><th>Works offline</th><th>Best for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Strategy">Cache first</td><td data-label="Speed">Very fast</td>
+                  <td data-label="Freshness">Low</td><td data-label="Offline">Yes</td>
+                  <td data-label="Best for">Fonts, icons, versioned CSS/JS</td></tr>
+              <tr><td data-label="Strategy">Network first</td><td data-label="Speed">Network speed</td>
+                  <td data-label="Freshness">High</td><td data-label="Offline">Yes (last copy)</td>
+                  <td data-label="Best for">HTML pages, frequently updated data</td></tr>
+              <tr><td data-label="Strategy">Stale-while-revalidate</td><td data-label="Speed">Very fast</td>
+                  <td data-label="Freshness">Medium (one visit behind)</td><td data-label="Offline">Yes</td>
+                  <td data-label="Best for">Avatars, news lists, non-critical API data</td></tr>
+              <tr><td data-label="Strategy">Cache only</td><td data-label="Speed">Very fast</td>
+                  <td data-label="Freshness">Only updates with a new worker</td><td data-label="Offline">Yes</td>
+                  <td data-label="Best for">Precached app shell</td></tr>
+              <tr><td data-label="Strategy">Network only</td><td data-label="Speed">Network speed</td>
+                  <td data-label="Freshness">Always current</td><td data-label="Offline">No</td>
+                  <td data-label="Best for">Payments, log-in, analytics</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <p><strong>Libraries help.</strong> Google's <a href="https://developer.chrome.com/docs/workbox">Workbox</a>
+            library packages these strategies (for example <code>CacheFirst</code> and
+            <code>StaleWhileRevalidate</code>) so you can assign one to each URL pattern
+            instead of writing the logic by hand.</p>
+        </div>
+      </section>
+
+      <section id="offline-page">
+        <h2>An offline fallback page</h2>
+        <p>If a page was never visited it cannot be in the cache. Instead of the browser's
+          error screen, a PWA precaches a small <code>offline.html</code> and returns it when
+          a navigation request fails:</p>
+        <pre><code>event.respondWith(
+  fetch(event.request).catch(() => caches.match("/offline.html"))
+);</code></pre>
+      </section>
+
+      <section id="updates">
+        <h2>Keeping caches fresh</h2>
+        <p>Cached files do not update themselves. Common techniques are:</p>
+        <ul>
+          <li><strong>Versioned cache names</strong> (<code>pwa-guide-v2</code>): a new worker creates a
+            new cache and deletes the old one in <code>activate</code>.</li>
+          <li><strong>Hashed file names</strong> (<code>styles.3f9a1c.css</code>) so a changed file is a new URL.</li>
+          <li><strong>Stale-while-revalidate</strong> for content that may be one visit out of date.</li>
+          <li><strong>Storage limits:</strong> browsers can evict cached data when the device is low on
+            space, so the app must always handle a cache miss.</li>
+        </ul>
+      </section>
+
+      <div class="page-nav">
+        <a class="btn btn-outline" href="how-pwas-work.html">&larr; How PWAs Work</a>
+        <a class="btn" href="pwa-vs-native.html">Next: PWA vs Native &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer: class project note (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sami Melles. A class project for
+        <a href="https://ksuweb.github.io/IT3203/">IT 3203 Introduction to Web Development</a>,
+        Kennesaw State University.</p>
+      <p><a href="references.html">Sources</a> &middot; <a href="about.html">About this project</a></p>
+    </div>
+  </footer>
+</body>
+</html>
